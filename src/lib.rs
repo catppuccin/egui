@@ -71,11 +71,12 @@ use egui35 as egui;
 use egui36 as egui;
 #[cfg(feature = "egui37")]
 use egui37 as egui;
-use egui38::CodeVisuals;
 #[cfg(feature = "egui38")]
 use egui38 as egui;
 
 use egui::{epaint, style};
+#[cfg(feature = "egui38")]
+use egui::CodeVisuals;
 
 mod themes;
 pub use themes::*;
