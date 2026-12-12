@@ -39,6 +39,11 @@
     feature = "egui31",
     feature = "egui32",
     feature = "egui33",
+    feature = "egui34",
+    feature = "egui35",
+    feature = "egui36",
+    feature = "egui37",
+    feature = "egui38",
 )))]
 compile_error!("at least one egui version must be enabled");
 
@@ -58,15 +63,45 @@ use egui31 as egui;
 use egui32 as egui;
 #[cfg(feature = "egui33")]
 use egui33 as egui;
+#[cfg(feature = "egui34")]
+use egui34 as egui;
+#[cfg(feature = "egui35")]
+use egui35 as egui;
+#[cfg(feature = "egui36")]
+use egui36 as egui;
+#[cfg(feature = "egui37")]
+use egui37 as egui;
+#[cfg(feature = "egui38")]
+use egui38 as egui;
 
 use egui::{epaint, style};
+#[cfg(feature = "egui38")]
+use egui::CodeVisuals;
 
 mod themes;
 pub use themes::*;
 
 /// Apply the given theme to a [`Context`](egui::Context).
 pub fn set_theme(ctx: &egui::Context, theme: Theme) {
+    #[cfg(any(
+        feature = "egui26",
+        feature = "egui27",
+        feature = "egui28",
+        feature = "egui29",
+        feature = "egui30",
+        feature = "egui31",
+        feature = "egui32",
+        feature = "egui33",
+    ))]
     let old = ctx.style().visuals.clone();
+    #[cfg(any(
+        feature = "egui34",
+        feature = "egui35",
+        feature = "egui36",
+        feature = "egui37",
+        feature = "egui38",
+    ))]
+    let old = ctx.global_style().visuals.clone();
     ctx.set_visuals(theme.visuals(old));
 }
 
@@ -121,6 +156,26 @@ impl Theme {
             hyperlink_color: self.rosewater,
             faint_bg_color: self.surface0,
             extreme_bg_color: self.crust,
+            #[cfg(feature = "egui38")]
+            code: CodeVisuals {
+                bg_color: self.mantle,
+                text_color: Some(self.text),
+                ..old.code
+            },
+            #[cfg(any(
+                feature = "egui26",
+                feature = "egui27",
+                feature = "egui28",
+                feature = "egui29",
+                feature = "egui30",
+                feature = "egui31",
+                feature = "egui32",
+                feature = "egui33",
+                feature = "egui34",
+                feature = "egui35",
+                feature = "egui36",
+                feature = "egui37",
+            ))]
             code_bg_color: self.mantle,
             warn_fg_color: self.peach,
             error_fg_color: self.maroon,
